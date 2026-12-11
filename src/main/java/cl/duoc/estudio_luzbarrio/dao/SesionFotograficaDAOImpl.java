@@ -25,19 +25,14 @@ public class SesionFotograficaDAOImpl implements SesionFotograficaDAO {
     @Override
     public List<SesionFotografica> obtenerTodas() throws PersistenciaException {
         List<SesionFotografica> sesiones = new ArrayList<>();
-        String sql = "SELECT s.codigo, s.descripcion, s.fecha_registro, s.id_tipo, e.nombre AS estado, "
-                + "s.personas, s.fotos_editadas, s.productos, s.fondos, "
-                + "cl.id AS cliente_id, cl.codigo AS cliente_codigo, cl.nombre AS cliente_nombre "
-                + "FROM sesion s "
-                + "JOIN cliente cl ON cl.id = s.id_cliente "
-                + "JOIN estado_sesion e ON e.id = s.id_estado "
-                + "ORDER BY s.codigo";
+        List<Cliente> clientes = obtenerClientes();
+        String sql = "SELECT * FROM sesion ORDER BY codigo";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                sesiones.add(crearSesion(rs));
+                sesiones.add(crearSesion(rs, clientes));
             }
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudieron cargar las sesiones.", e);
@@ -137,12 +132,11 @@ public class SesionFotograficaDAOImpl implements SesionFotograficaDAO {
         }
     }
 
-    private SesionFotografica crearSesion(ResultSet rs) throws SQLException, PersistenciaException {
+    private SesionFotografica crearSesion(ResultSet rs, List<Cliente> clientes) throws SQLException, PersistenciaException {
         String codigo = rs.getString("codigo");
         try {
-            Cliente cliente = new Cliente(rs.getInt("cliente_id"), rs.getString("cliente_codigo"),
-                    rs.getString("cliente_nombre"));
-            String estado = rs.getString("estado");
+            Cliente cliente = buscarClientePorId(clientes, rs.getInt("id_cliente"));
+            String estado = SesionFotografica.ESTADOS.get(rs.getInt("id_estado") - 1);
             int tipo = rs.getInt("id_tipo");
             if (tipo == TIPO_RETRATO) {
                 return new Retrato(codigo, rs.getString("descripcion"), rs.getDate("fecha_registro").toLocalDate(),
@@ -153,9 +147,18 @@ public class SesionFotograficaDAOImpl implements SesionFotograficaDAO {
                         estado, cliente, rs.getInt("productos"), rs.getInt("fondos"));
             }
             throw new PersistenciaException("La sesión " + codigo + " tiene un tipo desconocido: " + tipo + ".");
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
             throw new PersistenciaException("La sesión " + codigo + " tiene datos inválidos en la base de datos.", e);
         }
+    }
+
+    private Cliente buscarClientePorId(List<Cliente> clientes, int idCliente) throws PersistenciaException {
+        for (Cliente cliente : clientes) {
+            if (cliente.getId() == idCliente) {
+                return cliente;
+            }
+        }
+        throw new PersistenciaException("No existe el cliente con id " + idCliente + ".");
     }
 
     private void asignarDatos(PreparedStatement ps, SesionFotografica sesion) throws SQLException {
