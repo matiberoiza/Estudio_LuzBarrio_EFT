@@ -2,10 +2,7 @@ package cl.duoc.estudio_luzbarrio.dao;
 
 import cl.duoc.estudio_luzbarrio.database.DatabaseConnection;
 import cl.duoc.estudio_luzbarrio.exception.PersistenciaException;
-import cl.duoc.estudio_luzbarrio.model.Cliente;
-import cl.duoc.estudio_luzbarrio.model.Productos;
-import cl.duoc.estudio_luzbarrio.model.Retrato;
-import cl.duoc.estudio_luzbarrio.model.SesionFotografica;
+import cl.duoc.estudio_luzbarrio.model.*;
 
 import java.sql.Connection;
 import java.sql.Date;

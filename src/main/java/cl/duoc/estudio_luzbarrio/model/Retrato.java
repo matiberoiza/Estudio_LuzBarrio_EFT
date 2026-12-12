@@ -6,6 +6,10 @@ public class Retrato extends SesionFotografica  implements IValorizable {
     private int personasParticipantes;
     private int fotografiasEditadas;
 
+    private static final int VALOR_BASE = 18000;
+    private static final int VALOR_POR_PERSONA = 4000;
+    private static final int VALOR_POR_FOTO_EDITADA = 1000;
+
     public Retrato(String codigo, String descripcion, LocalDate fechaRegistro, String estado,
                    Cliente cliente, int personasParticipantes, int fotografiasEditadas) {
         super(codigo, descripcion, fechaRegistro, estado, cliente);
@@ -37,7 +41,12 @@ public class Retrato extends SesionFotografica  implements IValorizable {
 
     @Override
     public double calcularValor() {
-        return 18000 + (4000 * getPersonasParticipantes()
-        + (1000 * getFotografiasEditadas()));
+        return VALOR_BASE + (VALOR_POR_PERSONA * getPersonasParticipantes()
+        + (VALOR_POR_FOTO_EDITADA * getFotografiasEditadas()));
+    }
+
+    @Override
+    public String getTipo() {
+        return  "RETRATO";
     }
 }

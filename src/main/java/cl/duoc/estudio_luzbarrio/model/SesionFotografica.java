@@ -10,6 +10,9 @@ public abstract class SesionFotografica {
     private String estado;
     private Cliente cliente;
 
+    public abstract String getTipo();
+
+
     public static final List<String> ESTADOS = List.of(
             "Registrado",
             "En proceso",
@@ -78,5 +81,27 @@ public abstract class SesionFotografica {
             throw new IllegalArgumentException("El cliente no puede ser null");
         }
         this.cliente = cliente;
+    }
+
+    public void cambiarEstado() {
+        if (estaCerrada()) {
+            throw new IllegalStateException("La sesión " + getCodigo() + " ya está cerrada");
+        }
+        setEstado(ESTADOS.get(ESTADOS.indexOf(getEstado()) + 1));
+    }
+
+    public void cambiarEstado(String nuevoEstado) {
+        int posicionNueva = ESTADOS.indexOf(nuevoEstado);
+        if (posicionNueva == -1) {
+            throw new IllegalArgumentException("Estado inválido: " + nuevoEstado);
+        }
+        if (posicionNueva < ESTADOS.indexOf(getEstado())) {
+            throw new IllegalArgumentException("La sesión no puede volver de " + getEstado() + " a " + nuevoEstado);
+        }
+        setEstado(nuevoEstado);
+    }
+
+    public boolean estaCerrada() {
+        return getEstado().equals(ESTADOS.get(ESTADOS.size() - 1));
     }
 }
