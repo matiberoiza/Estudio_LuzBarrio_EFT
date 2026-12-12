@@ -79,7 +79,7 @@ public class SesionFotograficaRepository {
 
      public void agregarCliente(Cliente cliente) throws PersistenciaException {
         dao.insertarCliente(cliente);
-        clientes.add(cliente);
+        cargarClientes();
      }
 
      public ObservableList<Cliente> buscarClientes(String nombre) {

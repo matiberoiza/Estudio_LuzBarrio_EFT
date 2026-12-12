@@ -9,7 +9,6 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,13 +38,13 @@ public class SesionFotograficaDAOImpl implements SesionFotograficaDAO {
 
     @Override
     public boolean existeCodigo(String codigo) throws PersistenciaException {
-        String sql = "SELECT COUNT(*) FROM sesion WHERE codigo = ?";
+        String sql = "SELECT codigo FROM sesion WHERE codigo = ?";
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, codigo);
             try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() && rs.getInt(1) > 0;
+                return rs.next();
             }
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo verificar el código " + codigo + ".", e);
@@ -115,15 +114,10 @@ public class SesionFotograficaDAOImpl implements SesionFotograficaDAO {
         String sql = "INSERT INTO cliente (codigo, nombre) VALUES (?, ?)";
 
         try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+             PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, cliente.getCodigo());
             ps.setString(2, cliente.getNombre());
             verificarFilaAfectada(ps.executeUpdate(), "No se pudo registrar el cliente " + cliente.getCodigo() + ".");
-            try (ResultSet claves = ps.getGeneratedKeys()) {
-                if (claves.next()) {
-                    cliente.setId(claves.getInt(1));
-                }
-            }
         } catch (SQLException e) {
             throw new PersistenciaException("No se pudo registrar el cliente " + cliente.getCodigo() + ".", e);
         }
@@ -144,7 +138,7 @@ public class SesionFotograficaDAOImpl implements SesionFotograficaDAO {
                         estado, cliente, rs.getInt("productos"), rs.getInt("fondos"));
             }
             throw new PersistenciaException("La sesión " + codigo + " tiene un tipo desconocido: " + tipo + ".");
-        } catch (IllegalArgumentException | IndexOutOfBoundsException e) {
+        } catch (IllegalArgumentException e) {
             throw new PersistenciaException("La sesión " + codigo + " tiene datos inválidos en la base de datos.", e);
         }
     }
