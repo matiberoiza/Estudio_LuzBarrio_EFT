@@ -3,7 +3,7 @@ package cl.duoc.estudio_luzbarrio.model;
 import java.time.LocalDate;
 import java.util.List;
 
-public abstract class SesionFotografica {
+public abstract class SesionFotografica implements IValorizable {
     private String codigo;
     private String descripcion;
     private LocalDate fechaRegistro;
@@ -32,7 +32,7 @@ public abstract class SesionFotografica {
         return codigo;
     }
 
-    public void setCodigo(String codigo) {
+    private void setCodigo(String codigo) {
         if(codigo == null || codigo.isBlank() || ! codigo.matches("^FOT-\\d{4}$")) {
             throw new IllegalArgumentException("El codigo debe tener el formato FOT-0000");
         }
@@ -46,6 +46,9 @@ public abstract class SesionFotografica {
     public void setDescripcion(String descripcion) {
         if(descripcion == null || descripcion.isBlank()) {
             throw new IllegalArgumentException("La descripcion no puede ser null o estar vacia");
+        }
+        if(descripcion.length() > 100) {
+            throw new IllegalArgumentException("La descripcion no puede ser mayor a 100 caracteres");
         }
         this.descripcion = descripcion;
     }

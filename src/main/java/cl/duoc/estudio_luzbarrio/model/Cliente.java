@@ -27,6 +27,9 @@ public class Cliente {
         if(codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("El codigo del cliente no puede ser null o estar vacio");
         }
+        if(codigo.length() > 10) {
+            throw new IllegalArgumentException("El codigo no puede ser mayor a 10 caracteres");
+        }
         this.codigo = codigo;
     }
 
@@ -37,6 +40,9 @@ public class Cliente {
     public void setNombre(String nombre) {
         if(nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre no puede ser null o estar vacio");
+        }
+        if(nombre.length() > 60) {
+            throw new IllegalArgumentException("El nombre no puede ser mayor a 60 caracteres");
         }
         this.nombre = nombre;
     }

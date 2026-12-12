@@ -2,7 +2,7 @@ package cl.duoc.estudio_luzbarrio.model;
 
 import java.time.LocalDate;
 
-public class Retrato extends SesionFotografica  implements IValorizable {
+public class Retrato extends SesionFotografica  {
     private int personasParticipantes;
     private int fotografiasEditadas;
 
