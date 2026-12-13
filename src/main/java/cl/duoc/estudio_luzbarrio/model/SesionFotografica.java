@@ -107,4 +107,12 @@ public abstract class SesionFotografica implements IValorizable {
     public boolean estaCerrada() {
         return getEstado().equals(ESTADOS.get(ESTADOS.size() - 1));
     }
+
+    public String getNombreCliente() {
+        return cliente.getNombre();
+    }
+
+    public String getValor() {
+        return String.valueOf(calcularValor());
+    }
 }

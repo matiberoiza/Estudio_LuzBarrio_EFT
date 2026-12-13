@@ -55,7 +55,7 @@
                     </VBox>
                 </HBox>
             </VBox>
-            <VBox fx:id="panelProductos" managed="false" spacing="10" styleClass="panel-tipo" visible="false">
+            <VBox fx:id="panelProductos" managed="true" spacing="10" styleClass="panel-tipo" visible="true">
                 <Label styleClass="titulo-seccion" text="Datos de productos" />
                 <HBox spacing="12">
                     <VBox spacing="6" HBox.hgrow="ALWAYS">

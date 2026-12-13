@@ -1,5 +1,7 @@
 package cl.duoc.estudio_luzbarrio.model;
 
+import javafx.fxml.FXML;
+
 public class Cliente {
     private int id;
     private String codigo;
@@ -45,5 +47,9 @@ public class Cliente {
             throw new IllegalArgumentException("El nombre no puede ser mayor a 60 caracteres");
         }
         this.nombre = nombre;
+    }
+    @Override
+    public String toString() {
+        return nombre;
     }
 }
