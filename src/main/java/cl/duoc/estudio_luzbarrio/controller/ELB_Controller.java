@@ -4,23 +4,25 @@ import cl.duoc.estudio_luzbarrio.exception.PersistenciaException;
 import cl.duoc.estudio_luzbarrio.model.SesionFotografica;
 import cl.duoc.estudio_luzbarrio.navigation.Navigator;
 import cl.duoc.estudio_luzbarrio.repository.SesionFotograficaRepository;
-import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.util.Locale;
+
 public class ELB_Controller {
-    @FXML TextField txtBuscar;
-    @FXML ComboBox<String> cmbFiltroEstado;
-    @FXML TableView<SesionFotografica> tablaSesiones;
-    @FXML TableColumn<SesionFotografica, String> colCodigo;
-    @FXML TableColumn<SesionFotografica, String> colTipo;
-    @FXML TableColumn<SesionFotografica, String> colCliente;
-    @FXML TableColumn<SesionFotografica, String> colEstado;
-    @FXML TableColumn<SesionFotografica, String> colValor;
-    @FXML Label lblEstado;
+    @FXML private TextField txtBuscar;
+    @FXML private ComboBox<String> cmbFiltroEstado;
+    @FXML private TableView<SesionFotografica> tablaSesiones;
+    @FXML private TableColumn<SesionFotografica, String> colCodigo;
+    @FXML private TableColumn<SesionFotografica, String> colTipo;
+    @FXML private TableColumn<SesionFotografica, String> colCliente;
+    @FXML private TableColumn<SesionFotografica, String> colEstado;
+    @FXML private TableColumn<SesionFotografica, String> colValor;
+    @FXML private Label lblEstado;
 
     private SesionFotograficaRepository repository =
             new SesionFotograficaRepository();
@@ -30,8 +32,8 @@ public class ELB_Controller {
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
         colCliente.setCellValueFactory(new PropertyValueFactory<>("nombreCliente"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
-        colValor.setCellValueFactory(datos ->
-                new ReadOnlyObjectWrapper<Double>(datos.getValue().calcularValor()).asString());
+        colValor.setCellValueFactory(datos -> new ReadOnlyStringWrapper(
+                String.format(Locale.of("es", "CL"), "$%,.0f", datos.getValue().calcularValor())));
         try {
             repository.cargarSesiones();
             tablaSesiones.setItems(repository.getSesiones());
@@ -74,7 +76,7 @@ public class ELB_Controller {
     private void avanzarEstado() {
         SesionFotografica sesion = tablaSesiones.getSelectionModel().getSelectedItem();
         if (sesion == null) {
-            lblEstado.setText("Seleccione un Sesion");
+            lblEstado.setText("Selecciona una sesion de la tabla");
             return;
         }
         try {
@@ -93,7 +95,7 @@ public class ELB_Controller {
     private void eliminarSesion() {
         SesionFotografica sesion = tablaSesiones.getSelectionModel().getSelectedItem();
         if (sesion == null) {
-            lblEstado.setText("Seleccione un Sesion");
+            lblEstado.setText("Selecciona una sesion de la tabla");
             return;
         }
 
@@ -118,7 +120,7 @@ public class ELB_Controller {
         SesionFotografica sesion = tablaSesiones.getSelectionModel().getSelectedItem();
 
         if(sesion == null) {
-            lblEstado.setText("Seleccione un Sesion");
+            lblEstado.setText("Selecciona una sesion de la tabla");
             return;
         }
 

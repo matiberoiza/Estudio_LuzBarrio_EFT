@@ -1,7 +1,5 @@
 package cl.duoc.estudio_luzbarrio.model;
 
-import javafx.fxml.FXML;
-
 public class Cliente {
     private int id;
     private String codigo;

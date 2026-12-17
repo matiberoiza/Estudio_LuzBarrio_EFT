@@ -70,6 +70,7 @@
             </VBox>
             <Label fx:id="lblError" styleClass="mensaje-error" wrapText="true" />
             <HBox styleClass="botonera">
+                <Button onAction="#limpiar" text="Limpiar" />
                 <Button onAction="#cancelar" text="Cancelar" />
                 <Button onAction="#guardar" styleClass="boton-primario" text="Guardar" />
             </HBox>

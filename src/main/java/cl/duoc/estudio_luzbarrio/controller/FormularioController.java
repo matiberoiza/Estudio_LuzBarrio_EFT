@@ -116,16 +116,22 @@ public class FormularioController {
             return;
         }
 
+        if (sesionEditar != null
+                && SesionFotografica.ESTADOS.indexOf(estado) < SesionFotografica.ESTADOS.indexOf(sesionEditar.getEstado())) {
+            lblError.setText("No se puede volver de " + sesionEditar.getEstado() + " a " + estado);
+            return;
+        }
+
         if("RETRATO".equals(tipo)) {
-            if(txtPersonas.getText().isBlank()
+            if (txtPersonas.getText().isBlank()
                     || txtFotos.getText().isBlank()) {
-                    lblError.setText("Completa los datos de la sesion retrato");
-                    return;
+                lblError.setText("Completa los datos de la sesion retrato");
+                return;
             }
             try {
                 int personas = Integer.parseInt(txtPersonas.getText());
                 int fotos = Integer.parseInt(txtFotos.getText());
-                if(personas < 1 || personas > 8 || fotos < 1 || fotos > 20) {
+                if (personas < 1 || personas > 8 || fotos < 1 || fotos > 20) {
                     lblError.setText("En retrato permite de 1 a 8 personas y de 1 a 20 fotos");
                     return;
                 }
@@ -138,7 +144,7 @@ public class FormularioController {
                         personas,
                         fotos
                 );
-                if(sesionEditar == null) {
+                if (sesionEditar == null) {
                     repository.agregarSesion(retrato);
                 } else {
                     repository.actualizarSesion(retrato);
@@ -146,10 +152,10 @@ public class FormularioController {
                 Navigator.showView("main-view.fxml", "Estudio fotografico Luz Barrio");
             } catch (NumberFormatException e) {
                 lblError.setText("Debe ingresar datos validos en retrato");
-                return;
+            } catch (IllegalArgumentException e) {
+                lblError.setText(e.getMessage());
             } catch (PersistenciaException e) {
-                lblError.setText("Error al guardar la sesion:" + e.getMessage());
-                return;
+                lblError.setText("Error al guardar la sesion: " + e.getMessage());
             }
         } else if ("PRODUCTOS".equals(tipo)) {
             if(txtProductos.getText().isBlank()
@@ -181,10 +187,30 @@ public class FormularioController {
                 Navigator.showView("main-view.fxml", "Estudio fotografico Luz Barrio");
             } catch (NumberFormatException e) {
                 lblError.setText("Debe ingresar datos validos en productos");
-                return;
-            }catch (PersistenciaException e) {
-                lblError.setText("Error al guardar la sesion:" + e.getMessage());
+            } catch (IllegalArgumentException e) {
+                lblError.setText(e.getMessage());
+            } catch (PersistenciaException e) {
+                lblError.setText("Error al guardar la sesion: " + e.getMessage());
             }
         }
+    }
+
+    @FXML
+    private void limpiar() {
+        if (sesionEditar == null) {
+            txtCodigo.clear();
+        }
+        txtDescripcion.clear();
+        dpFechaRegistro.setValue(null);
+        cmbCliente.setValue(null);
+        cmbEstado.setValue(null);
+        cmbTipo.setValue(null);
+        txtPersonas.clear();
+        txtFotos.clear();
+        txtProductos.clear();
+        txtFondos.clear();
+        panelRetrato.setDisable(true);
+        panelProductos.setDisable(true);
+        lblError.setText("");
     }
 }
