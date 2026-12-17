@@ -40,12 +40,14 @@ public class FormularioController {
 
     @FXML
     private void cancelar() {
-            Navigator.showView("main-view.fxml", "Estudio fotografico Luz Barrio");
+            Navigator.showView("main-view.fxml", "Estudio fotografico Luz de Barrio");
     }
 
     public void initialize(){
         cmbEstado.getItems().addAll(SesionFotografica.ESTADOS);
         cmbTipo.getItems().addAll("RETRATO", "PRODUCTOS");
+        cmbEstado.setValue(SesionFotografica.ESTADOS.get(0));
+        cmbEstado.setDisable(true);
         try {
             repository.cargarClientes();
             cmbCliente.setItems((repository.getClientes()));
@@ -65,6 +67,7 @@ public class FormularioController {
         dpFechaRegistro.setValue(sesion.getFechaRegistro());
         cmbCliente.setValue(sesion.getCliente());
         cmbEstado.setValue(sesion.getEstado());
+        cmbEstado.setDisable(false);
         cmbTipo.setValue(sesion.getTipo());
         cambiarTipo();
 
@@ -149,7 +152,7 @@ public class FormularioController {
                 } else {
                     repository.actualizarSesion(retrato);
                 }
-                Navigator.showView("main-view.fxml", "Estudio fotografico Luz Barrio");
+                Navigator.showView("main-view.fxml", "Estudio fotografico Luz de Barrio");
             } catch (NumberFormatException e) {
                 lblError.setText("Debe ingresar datos validos en retrato");
             } catch (IllegalArgumentException e) {
@@ -184,7 +187,7 @@ public class FormularioController {
                 } else {
                     repository.actualizarSesion(producto);
                 }
-                Navigator.showView("main-view.fxml", "Estudio fotografico Luz Barrio");
+                Navigator.showView("main-view.fxml", "Estudio fotografico Luz de Barrio");
             } catch (NumberFormatException e) {
                 lblError.setText("Debe ingresar datos validos en productos");
             } catch (IllegalArgumentException e) {
@@ -199,11 +202,13 @@ public class FormularioController {
     private void limpiar() {
         if (sesionEditar == null) {
             txtCodigo.clear();
+            cmbEstado.setValue(SesionFotografica.ESTADOS.get(0));
+        } else {
+            cmbEstado.setValue(null);
         }
         txtDescripcion.clear();
         dpFechaRegistro.setValue(null);
         cmbCliente.setValue(null);
-        cmbEstado.setValue(null);
         cmbTipo.setValue(null);
         txtPersonas.clear();
         txtFotos.clear();

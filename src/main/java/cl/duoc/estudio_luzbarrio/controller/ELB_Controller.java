@@ -79,14 +79,17 @@ public class ELB_Controller {
             lblEstado.setText("Selecciona una sesion de la tabla");
             return;
         }
+        String estadoAnterior = sesion.getEstado();
         try {
             sesion.cambiarEstado();
             repository.actualizarSesion(sesion);
             filtrarSesiones();
+            tablaSesiones.refresh();
             lblEstado.setText("Estado cambiado correctamente");
-        }catch (PersistenciaException e) {
+        } catch (PersistenciaException e) {
+            sesion.setEstado(estadoAnterior);
             lblEstado.setText("Error al actualizar el estado: " + e.getMessage());
-        }catch (IllegalStateException e) {
+        } catch (IllegalStateException e) {
             lblEstado.setText(e.getMessage());
         }
     }
@@ -110,7 +113,7 @@ public class ELB_Controller {
                 filtrarSesiones();
                 lblEstado.setText("Sesion eliminada correctamente");
             } catch (PersistenciaException e) {
-                lblEstado.setText("Error al eliminar el Sesion " + e.getMessage());
+                lblEstado.setText("Error al eliminar la Sesion " + e.getMessage());
             }
         }
     }

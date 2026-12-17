@@ -20,5 +20,4 @@ public interface SesionFotograficaDAO {
 
     List<Cliente> obtenerClientes() throws PersistenciaException;
 
-    void insertarCliente(Cliente cliente) throws PersistenciaException;
 }

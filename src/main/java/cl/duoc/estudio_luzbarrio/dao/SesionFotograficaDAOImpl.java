@@ -109,19 +109,7 @@ public class SesionFotograficaDAOImpl implements SesionFotograficaDAO {
         return clientes;
     }
 
-    @Override
-    public void insertarCliente(Cliente cliente) throws PersistenciaException {
-        String sql = "INSERT INTO cliente (codigo, nombre) VALUES (?, ?)";
 
-        try (Connection con = DatabaseConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, cliente.getCodigo());
-            ps.setString(2, cliente.getNombre());
-            verificarFilaAfectada(ps.executeUpdate(), "No se pudo registrar el cliente " + cliente.getCodigo() + ".");
-        } catch (SQLException e) {
-            throw new PersistenciaException("No se pudo registrar el cliente " + cliente.getCodigo() + ".", e);
-        }
-    }
 
     private SesionFotografica crearSesion(ResultSet rs, List<Cliente> clientes) throws SQLException, PersistenciaException {
         String codigo = rs.getString("codigo");
