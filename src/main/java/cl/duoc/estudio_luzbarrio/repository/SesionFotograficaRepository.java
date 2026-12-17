@@ -9,6 +9,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class SesionFotograficaRepository {
+
     private ObservableList<SesionFotografica> sesiones =
             FXCollections.observableArrayList();
 
@@ -77,23 +78,4 @@ public class SesionFotograficaRepository {
         return clientes;
      }
 
-     public void agregarCliente(Cliente cliente) throws PersistenciaException {
-        dao.insertarCliente(cliente);
-        cargarClientes();
-     }
-
-     public ObservableList<Cliente> buscarClientes(String nombre) {
-        ObservableList<Cliente> resultados = FXCollections.observableArrayList();
-
-        if(nombre == null || nombre.isBlank()){
-            resultados.addAll(clientes);
-            return resultados;
-        }
-        for(Cliente cliente : clientes){
-            if(cliente.getNombre().toLowerCase().contains(nombre.toLowerCase())){
-                resultados.add(cliente);
-            }
-        }
-        return resultados;
-     }
 }

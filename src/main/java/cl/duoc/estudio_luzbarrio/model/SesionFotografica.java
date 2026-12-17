@@ -93,17 +93,6 @@ public abstract class SesionFotografica implements IValorizable {
         setEstado(ESTADOS.get(ESTADOS.indexOf(getEstado()) + 1));
     }
 
-    public void cambiarEstado(String nuevoEstado) {
-        int posicionNueva = ESTADOS.indexOf(nuevoEstado);
-        if (posicionNueva == -1) {
-            throw new IllegalArgumentException("Estado inválido: " + nuevoEstado);
-        }
-        if (posicionNueva < ESTADOS.indexOf(getEstado())) {
-            throw new IllegalArgumentException("La sesión no puede volver de " + getEstado() + " a " + nuevoEstado);
-        }
-        setEstado(nuevoEstado);
-    }
-
     public boolean estaCerrada() {
         return getEstado().equals(ESTADOS.get(ESTADOS.size() - 1));
     }
@@ -112,7 +101,4 @@ public abstract class SesionFotografica implements IValorizable {
         return cliente.getNombre();
     }
 
-    public String getValor() {
-        return String.valueOf(calcularValor());
-    }
 }
