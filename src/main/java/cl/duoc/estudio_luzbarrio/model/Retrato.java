@@ -9,6 +9,8 @@ public class Retrato extends SesionFotografica  {
     private static final int VALOR_BASE = 18000;
     private static final int VALOR_POR_PERSONA = 4000;
     private static final int VALOR_POR_FOTO_EDITADA = 1000;
+    private static final int PERSONAS_PARA_DESCUENTO = 5;
+    private static final double PORCENTAJE_DESCUENTO = 0.10;
 
     public Retrato(String codigo, String descripcion, LocalDate fechaRegistro, String estado,
                    Cliente cliente, int personasParticipantes, int fotografiasEditadas) {
@@ -41,8 +43,20 @@ public class Retrato extends SesionFotografica  {
 
     @Override
     public double calcularValor() {
-        return VALOR_BASE + (VALOR_POR_PERSONA * getPersonasParticipantes()
-        + (VALOR_POR_FOTO_EDITADA * getFotografiasEditadas()));
+        return calcularValorBase() - calcularDescuento();
+    }
+
+    @Override
+    public double calcularDescuento() {
+        if (getPersonasParticipantes() >= PERSONAS_PARA_DESCUENTO) {
+            return calcularValorBase() * PORCENTAJE_DESCUENTO;
+        }
+        return 0;
+    }
+
+    private double calcularValorBase() {
+        return VALOR_BASE + VALOR_POR_PERSONA * getPersonasParticipantes()
+                + VALOR_POR_FOTO_EDITADA * getFotografiasEditadas();
     }
 
     @Override

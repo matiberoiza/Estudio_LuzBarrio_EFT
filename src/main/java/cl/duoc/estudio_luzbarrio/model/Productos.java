@@ -9,6 +9,8 @@ public class Productos extends SesionFotografica  {
     private static final int VALOR_BASE = 15000;
     private static final int VALOR_POR_PRODUC_FOTO = 3500;
     private static final int VALOR_POR_FONDO_UTI = 2000;
+    private static final int PRODUCTOS_PARA_DESCUENTO = 10;
+    private static final double PORCENTAJE_DESCUENTO = 0.10;
 
     public Productos(String codigo, String descripcion, LocalDate fechaRegistro, String estado,
                      Cliente cliente, int productosFotografiados, int fondosUtilizados) {
@@ -41,8 +43,20 @@ public class Productos extends SesionFotografica  {
 
     @Override
     public double calcularValor() {
-        return VALOR_BASE + (VALOR_POR_PRODUC_FOTO * getProductosFotografiados()
-                + (VALOR_POR_FONDO_UTI * getFondosUtilizados()));
+        return calcularValorBase() - calcularDescuento();
+    }
+
+    @Override
+    public double calcularDescuento() {
+        if (getProductosFotografiados() >= PRODUCTOS_PARA_DESCUENTO) {
+            return calcularValorBase() * PORCENTAJE_DESCUENTO;
+        }
+        return 0;
+    }
+
+    private double calcularValorBase() {
+        return VALOR_BASE + VALOR_POR_PRODUC_FOTO * getProductosFotografiados()
+                + VALOR_POR_FONDO_UTI * getFondosUtilizados();
     }
 
     @Override
